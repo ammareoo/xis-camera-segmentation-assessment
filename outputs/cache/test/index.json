@@ -1,0 +1,29 @@
+{
+  "split": "test",
+  "count": 21,
+  "image_size": 256,
+  "undistorted": true,
+  "file_names": [
+    "IMG-20260614-WA0226_jpg.rf.a481997f32fc5f976d9f93001e5d191c.jpg",
+    "IMG_20260614_114845_jpg.rf.341c7506707c73d6f89da653d21adc83.jpg",
+    "IMG-20260614-WA0203_jpg.rf.d5789b20dc642630ddaca6fe37e94c8e.jpg",
+    "IMG_20260614_113923_jpg.rf.502c2b6cb2f1a19082514602c59036ca.jpg",
+    "IMG-20260614-WA0201_jpg.rf.0d5d5527b73f8f654f442af5643b768f.jpg",
+    "IMG-20260614-WA0190_jpg.rf.70ddbdad55a1026d27a6bc38247abf78.jpg",
+    "IMG-20260614-WA0220_jpg.rf.9afe0d17cfff3df41d99da55dd74862d.jpg",
+    "IMG-20260614-WA0428_jpg.rf.9c3e50a38c955e0a8f7813f4d4e89048.jpg",
+    "IMG-20260614-WA0421_jpg.rf.cecb865ec00eb10634b120056a26aaa4.jpg",
+    "IMG-20260614-WA0385_jpg.rf.44317bb951344407259aad16bf175cc4.jpg",
+    "IMG-20260614-WA0382_jpg.rf.dc5d3dd9cfb5ebaad0317ca86a92b3c3.jpg",
+    "IMG_20260614_114202_jpg.rf.11aeae3a901ce9d469bce5f47aabdd22.jpg",
+    "IMG_20260614_114834_jpg.rf.8c817b81b005d23fbe72e8b2d86b8915.jpg",
+    "IMG-20260614-WA0297_jpg.rf.11dc1ae3499ad996caf14490515af345.jpg",
+    "IMG-20260614-WA0319_jpg.rf.d5fb0c4227809e6c84914ba9ab2aab42.jpg",
+    "IMG-20260614-WA0255_jpg.rf.f68726641b380c0bfe7573788d754325.jpg",
+    "IMG-20260614-WA0314_jpg.rf.8bd01a046f6549d3f89865f87a892b01.jpg",
+    "IMG_20260614_114127_jpg.rf.de03e8a5977e7a0e285ffc039c4186ad.jpg",
+    "IMG_20260614_114532_jpg.rf.9944fd90d47bc112c6c825402cfa9d49.jpg",
+    "IMG-20260614-WA0361_jpg.rf.50ca5ed83f1ccc4a4cbc2ca2419c2be0.jpg",
+    "IMG-20260614-WA0310_jpg.rf.c43ecc1bb9d0489e18c452d70a18ff8e.jpg"
+  ]
+}

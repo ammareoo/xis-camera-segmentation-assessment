@@ -1,0 +1,133 @@
+# ============================================================================
+# Cup Segmentation & Real-World Measurement — Single Source of Truth
+# Every module reads parameters from this file. Nothing is hard-coded.
+# ============================================================================
+
+seed: 42
+device: cpu
+num_threads: 4                      # torch.set_num_threads (i5-8265U has 4 cores)
+
+paths:
+  project_root: .
+  train_dir: train
+  valid_dir: valid
+  test_dir: test
+  ann_name: _annotations.coco.json
+  output_dir: outputs
+  cache_dir: outputs/cache
+  checkpoint_dir: outputs/checkpoints
+  metrics_dir: outputs/metrics
+  predictions_dir: outputs/predictions
+  measurement_dir: outputs/measurement
+  docs_dir: docs
+  calib_dir: calibration/outputs
+
+# ---------------------------------------------------------------------------
+# Phase 1 — Camera calibration
+# Uses an external checkerboard set. The physical square size does NOT affect
+# the camera matrix / distortion coefficients, so undistortion is valid even
+# without knowing it. Intrinsics are scaled to each target image at undistort
+# time, so 12 MP cup photos can be undistorted from smaller checkerboard frames.
+# ---------------------------------------------------------------------------
+calibration:
+  enabled: true
+  images_glob: "C:/Users/Dell/Downloads/checkerboard_Calliberation/data/imgs/leftcamera/*.png"
+  board_inner_corners: [11, 7]      # this checkerboard set; null => auto-detect
+  square_size_mm: 25.0              # only affects extrinsics; kept for completeness
+  max_reproj_error_warn: 1.0        # px; warn above this
+  undistort_alpha: 1.0              # 1.0 keeps all pixels (black borders), preserves size
+
+# ---------------------------------------------------------------------------
+# Phase 2 — Dataset
+# ---------------------------------------------------------------------------
+data:
+  foreground_category_id: 1         # category 0 is an empty Roboflow supercategory
+  image_size: 256
+
+# ---------------------------------------------------------------------------
+# Phase 3 — Preprocessing
+# ---------------------------------------------------------------------------
+preprocessing:
+  image_size: 256
+  normalize_01: true                # scale pixels to [0,1] (spec Phase 3)
+  use_imagenet_norm: true           # then apply ImageNet mean/std for pretrained encoder
+  imagenet_mean: [0.485, 0.456, 0.406]
+  imagenet_std: [0.229, 0.224, 0.225]
+  undistort_before_cache: true
+  rebuild_cache: false
+
+# ---------------------------------------------------------------------------
+# Phase 4 — Augmentation (train only)
+# ---------------------------------------------------------------------------
+augment:
+  enabled: true
+  hflip_p: 0.5
+  rotate_limit_deg: 20
+  translate_pct: 0.0625
+  zoom_limit: 0.15                  # scale in [1-zoom, 1+zoom]
+  brightness_limit: 0.2
+  contrast_limit: 0.2
+  gauss_noise_p: 0.2
+  blur_p: 0.2
+  blur_limit: 5
+
+# ---------------------------------------------------------------------------
+# Phase 5 — Model
+# ---------------------------------------------------------------------------
+model:
+  arch: mobilenetv2_unet
+  encoder_pretrained: true
+  in_channels: 3
+  classes: 1
+  decoder_channels: [256, 128, 64, 32, 16]
+  freeze_encoder_epochs: 5          # freeze encoder for first N epochs, then fine-tune
+
+# ---------------------------------------------------------------------------
+# Phase 6 — Training
+# ---------------------------------------------------------------------------
+train:
+  batch_size: 4
+  epochs: 50
+  lr: 0.0001
+  optimizer: adam
+  weight_decay: 0.0
+  bce_weight: 0.5
+  dice_weight: 0.5
+  early_stopping_patience: 8
+  monitor: val_iou                  # checkpoint best on this (higher is better)
+  num_workers: 0                    # Windows + 8 GB RAM: keep 0 (or 2)
+  scheduler:
+    enabled: true
+    mode: max                       # val_iou higher is better
+    factor: 0.5
+    patience: 4
+    min_lr: 0.000001
+  resume: true                      # auto-recover from last checkpoint if present
+
+# ---------------------------------------------------------------------------
+# Phase 7 — Evaluation
+# ---------------------------------------------------------------------------
+eval:
+  threshold: 0.5
+  num_qualitative_samples: 8
+
+# ---------------------------------------------------------------------------
+# Phase 8/9/10 — Inference & Measurement
+# Reference object = Pakistani Rs.100 banknote (2005 series): 139 mm x 65 mm.
+# ---------------------------------------------------------------------------
+inference:
+  threshold: 0.5
+
+measurement:
+  scale_mode: banknote_auto         # banknote_auto | manual_corners | manual_ppm | distance
+  reference:
+    name: "PKR 100 banknote"
+    long_side_mm: 139.0
+    short_side_mm: 65.0
+    aspect_ratio_tol: 0.25          # accept quads whose aspect ~ 139/65 within tol
+    min_area_frac: 0.002            # ignore tiny quads (fraction of image area)
+    max_area_frac: 0.6
+  manual_ppm: null                  # pixels_per_mm if scale_mode == manual_ppm
+  distance:
+    object_distance_mm: 500.0       # used only if scale_mode == distance
+  ground_truth_csv: measurement/ground_truth.csv

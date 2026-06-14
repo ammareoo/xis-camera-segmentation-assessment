@@ -1,0 +1,6 @@
+file_name,gt_width_mm,gt_height_mm
+# Fill one row per physically measured cup (caliper). file_name must match a
+# file in test/ (preferred), valid/ or train/. Provide at least 10 samples.
+# Each image used here must contain the Rs.100 banknote as the scale reference.
+# Example (delete this comment and the example row before running):
+# IMG_20260614_112334_jpg.rf.bea11fcba47515842b7ccb5442e7a073.jpg,82.0,95.0

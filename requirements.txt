@@ -1,0 +1,17 @@
+# CPU-only stack. On Windows, `pip install torch` already pulls the CPU build.
+# Tested target: Python 3.10-3.13.
+
+torch>=2.2
+torchvision>=0.17
+numpy>=1.24
+opencv-contrib-python>=4.8      # contrib provides extra modules; core cv2 is enough here
+albumentations>=1.4
+pyyaml>=6.0
+matplotlib>=3.7
+pandas>=2.0
+scikit-learn>=1.3               # confusion matrix / metrics helpers
+scikit-image>=0.22
+tqdm>=4.66
+
+# NOTE: pycocotools is intentionally NOT required. COCO polygons are rasterized
+# with cv2.fillPoly, which avoids the painful pycocotools build on Windows.
